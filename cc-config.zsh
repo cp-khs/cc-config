@@ -12,11 +12,14 @@ cc-config() {
   shift 2>/dev/null
 
   case "$cmd" in
-    plan|bedrock|openrouter)
+    plan|bedrock)
       _cc_apply "$cmd"
       ;;
     glm)
-      _cc_apply_glm
+      _cc_apply_with_secret glm
+      ;;
+    openrouter)
+      _cc_apply_with_secret openrouter
       ;;
     init)
       _cc_init "$@"
@@ -56,15 +59,16 @@ _cc_apply() {
   echo "✅ Switched to: ${profile} (current session only)"
 }
 
-_cc_apply_glm() {
-  local secret_file="${_CC_DIR}/secrets/glm.secret"
+_cc_apply_with_secret() {
+  local profile="$1"
+  local secret_file="${_CC_DIR}/secrets/${profile}.secret"
   if [[ ! -f "$secret_file" ]]; then
-    echo "❌ GLM API key not configured."
-    echo "   Run: cc-config init glm"
+    echo "❌ ${profile} API key not configured."
+    echo "   Run: cc-config init ${profile}"
     return 1
   fi
   source "$secret_file"
-  _cc_apply glm "$secret_file"
+  _cc_apply "$profile" "$secret_file"
 }
 
 _cc_print_vars() {
@@ -96,24 +100,34 @@ _cc_print_vars() {
 _cc_init() {
   case "${1:-}" in
     glm)
-      local secret_dir="${_CC_DIR}/secrets"
-      local secret_file="${secret_dir}/glm.secret"
-      mkdir -p "$secret_dir"
-      echo -n "GLM API Key 입력: "
-      read -rs api_key
-      echo
-      if [[ -z "$api_key" ]]; then
-        echo "❌ API Key가 입력되지 않았습니다."
-        return 1
-      fi
-      echo "export ANTHROPIC_AUTH_TOKEN=\"${api_key}\"" > "$secret_file"
-      chmod 600 "$secret_file"
-      echo "✅ GLM API Key 저장됨: ${secret_file}"
+      _cc_save_secret glm ANTHROPIC_AUTH_TOKEN "GLM API Key"
+      ;;
+    openrouter)
+      _cc_save_secret openrouter OPENROUTER_API_KEY "OpenRouter API Key"
       ;;
     *)
-      echo "Usage: cc-config init {glm}"
+      echo "Usage: cc-config init {glm|openrouter}"
       ;;
   esac
+}
+
+_cc_save_secret() {
+  local profile="$1"
+  local var_name="$2"
+  local label="$3"
+  local secret_dir="${_CC_DIR}/secrets"
+  local secret_file="${secret_dir}/${profile}.secret"
+  mkdir -p "$secret_dir"
+  echo -n "${label} 입력: "
+  read -rs api_key
+  echo
+  if [[ -z "$api_key" ]]; then
+    echo "❌ API Key가 입력되지 않았습니다."
+    return 1
+  fi
+  echo "export ${var_name}=\"${api_key}\"" > "$secret_file"
+  chmod 600 "$secret_file"
+  echo "✅ ${label} 저장됨: ${secret_file}"
 }
 
 # ── 기본 프로파일 변경 ────────────────────────────────────────
@@ -176,6 +190,7 @@ _cc_usage() {
   echo "  bedrock           Switch to AWS Bedrock (current session)"
   echo "  openrouter        Switch to OpenRouter (current session)"
   echo "  init glm          Configure GLM API key"
+  echo "  init openrouter   Configure OpenRouter API key"
   echo "  set <profile>     Set default profile (requires exec zsh)"
   echo "  list              List available profiles"
   echo "  current           Show default profile name"

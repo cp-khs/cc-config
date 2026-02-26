@@ -1,8 +1,7 @@
 # 로컬 심볼릭 링크 (절대경로라 이식성 없음)
 profile
 
-# API 키 포함 프로파일 (키는 secrets/ 로 분리 전)
-profiles/openrouter.env
+# profiles/*.env 는 모두 API 키 없이 관리 (키는 secrets/ 에 저장)
 
 # 개인 시크릿 (추후 생성)
 secrets/

@@ -33,14 +33,31 @@ fi
 step "저장소 설치: ${INSTALL_DIR}"
 
 if [[ -d "${INSTALL_DIR}/.git" ]]; then
+  # Case A: git 저장소 — git pull 업데이트
   warn "이미 설치되어 있습니다. 최신 버전으로 업데이트합니다."
   git -C "$INSTALL_DIR" pull
   ok "업데이트 완료"
+elif [[ -f "${INSTALL_DIR}/cc-config.zsh" ]]; then
+  # Case B: 배포 모드 (.git 없음, cc-config.zsh 있음) — 임시 clone 후 핵심 파일만 복사
+  warn "배포 모드: 핵심 파일만 업데이트합니다 (secrets/profile 보존)."
+  TMP_DIR=$(mktemp -d)
+  git clone --depth=1 "$REPO_URL" "$TMP_DIR" >/dev/null 2>&1
+  cp "$TMP_DIR/cc-config.zsh" "$INSTALL_DIR/cc-config.zsh"
+  cp "$TMP_DIR/install.sh"    "$INSTALL_DIR/install.sh"
+  cp "$TMP_DIR/README.md"     "$INSTALL_DIR/README.md"
+  [[ -f "$TMP_DIR/SETUP_COMPLETE.md" ]] && cp "$TMP_DIR/SETUP_COMPLETE.md" "$INSTALL_DIR/SETUP_COMPLETE.md"
+  for f in "$TMP_DIR/profiles/"*.env; do
+    [[ -f "$f" ]] && cp "$f" "$INSTALL_DIR/profiles/$(basename "$f")"
+  done
+  rm -rf "$TMP_DIR"
+  ok "배포 모드 업데이트 완료"
 elif [[ -d "$INSTALL_DIR" ]]; then
-  die "${INSTALL_DIR} 디렉토리가 이미 존재합니다 (git repo 아님).
+  # Case C: cc-config가 아닌 기존 디렉토리 — 에러
+  die "${INSTALL_DIR} 디렉토리가 이미 존재합니다 (cc-config repo 아님).
        다른 경로를 지정하려면:
        CC_CONFIG_DIR=~/my-cc-config bash <(curl -fsSL <설치 URL>)"
 else
+  # Case D: 신규 — clone
   git clone "$REPO_URL" "$INSTALL_DIR"
   ok "클론 완료: ${INSTALL_DIR}"
 fi

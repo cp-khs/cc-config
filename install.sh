@@ -3,7 +3,6 @@ set -euo pipefail
 
 REPO_URL="https://github.com/cp-khs/cc-config.git"
 INSTALL_DIR="${CC_CONFIG_DIR:-$HOME/.config/cc-config}"
-ZSHRC="$HOME/.zshrc"
 SOURCE_LINE="source ${INSTALL_DIR}/cc-config.sh"
 
 # ── 출력 헬퍼 ─────────────────────────────────────────────────
@@ -53,17 +52,29 @@ done
 rm -rf "$TMP_DIR"
 ok "파일 복사 완료 (secrets/profile 보존)"
 
-# ── 2. zshrc에 source 추가 ────────────────────────────────────
-step "~/.zshrc 설정"
+# ── 2. rc 파일에 source 추가 ──────────────────────────────────
+step "쉘 설정"
 
-if [[ -f "$ZSHRC" ]] && grep -qF "cc-config.sh" "$ZSHRC"; then
-  ok "~/.zshrc: 이미 설정되어 있습니다"
-else
-  {
-    printf "\n# Claude Code 설정 관리\n"
-    printf "%s\n" "$SOURCE_LINE"
-  } >> "$ZSHRC"
-  ok "~/.zshrc에 추가됨: ${SOURCE_LINE}"
+case "$SHELL" in
+  */zsh)  RC_FILE="$HOME/.zshrc" ;;
+  */bash) RC_FILE="$HOME/.bashrc" ;;
+  *)
+    warn "지원하지 않는 쉘: $SHELL"
+    printf "수동으로 추가하세요:\n  %s\n\n" "$SOURCE_LINE"
+    RC_FILE=""
+    ;;
+esac
+
+if [[ -n "$RC_FILE" ]]; then
+  if grep -qF "cc-config.sh" "$RC_FILE" 2>/dev/null; then
+    ok "${RC_FILE}: 이미 설정되어 있습니다"
+  else
+    {
+      printf "\n# Claude Code 설정 관리\n"
+      printf "%s\n" "$SOURCE_LINE"
+    } >> "$RC_FILE"
+    ok "${RC_FILE}에 추가됨"
+  fi
 fi
 
 # ── 완료 안내 ─────────────────────────────────────────────────
@@ -72,7 +83,7 @@ ok "완료!"
 printf "${GREEN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}\n\n"
 
 printf "다음 단계를 순서대로 실행하세요:\n\n"
-printf "  1. exec zsh                   # 쉘 재시작\n"
+printf "  1. exec \$SHELL                 # 쉘 재시작\n"
 printf "  2. cc-config init glm         # GLM API Key 설정\n"
 printf "  3. cc-config init openrouter  # OpenRouter API Key 설정 (선택)\n"
 printf "\n"

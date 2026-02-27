@@ -45,7 +45,6 @@ elif [[ -f "${INSTALL_DIR}/cc-config.zsh" ]]; then
   cp "$TMP_DIR/cc-config.zsh" "$INSTALL_DIR/cc-config.zsh"
   cp "$TMP_DIR/install.sh"    "$INSTALL_DIR/install.sh"
   cp "$TMP_DIR/README.md"     "$INSTALL_DIR/README.md"
-  [[ -f "$TMP_DIR/SETUP_COMPLETE.md" ]] && cp "$TMP_DIR/SETUP_COMPLETE.md" "$INSTALL_DIR/SETUP_COMPLETE.md"
   for f in "$TMP_DIR/profiles/"*.env; do
     [[ -f "$f" ]] && cp "$f" "$INSTALL_DIR/profiles/$(basename "$f")"
   done

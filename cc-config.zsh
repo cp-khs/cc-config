@@ -1,6 +1,6 @@
 # Claude Code 설정 관리 플러그인
 # 설치: ~/.zshrc 에 아래 한 줄 추가
-#   source ~/.config/claude/cc-config.zsh
+#   source ~/.config/cc-config/cc-config.zsh
 
 # 이 스크립트가 위치한 디렉토리 자동 감지
 _CC_DIR="${${(%):-%x}:A:h}"

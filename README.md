@@ -28,11 +28,11 @@ CC_CONFIG_DIR=~/my-cc-config bash <(curl -fsSL https://bitbucket.org/coinplugin/
 
 #### 1. 저장소 클론
 
-`~/.config/claude`(권장) 또는 원하는 디렉토리에 클론합니다:
+`~/.config/cc-config`(권장) 또는 원하는 디렉토리에 클론합니다:
 
 ```bash
 # 권장 경로
-git clone https://bitbucket.org/coinplugin/cc-config.git ~/.config/claude
+git clone https://bitbucket.org/coinplugin/cc-config.git ~/.config/cc-config
 
 # 또는 다른 경로
 git clone https://bitbucket.org/coinplugin/cc-config.git ~/my-cc-config
@@ -44,7 +44,7 @@ git clone https://bitbucket.org/coinplugin/cc-config.git ~/my-cc-config
 
 ```bash
 # 권장 경로에 클론한 경우
-echo 'source ~/.config/claude/cc-config.zsh' >> ~/.zshrc
+echo 'source ~/.config/cc-config/cc-config.zsh' >> ~/.zshrc
 
 # 다른 경로에 클론한 경우
 echo 'source ~/my-cc-config/cc-config.zsh' >> ~/.zshrc

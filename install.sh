@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REPO_URL="https://bitbucket.org/coinplugin/cc-config.git"
-INSTALL_DIR="${CC_CONFIG_DIR:-$HOME/.config/claude}"
+INSTALL_DIR="${CC_CONFIG_DIR:-$HOME/.config/cc-config}"
 ZSHRC="$HOME/.zshrc"
 SOURCE_LINE="source ${INSTALL_DIR}/cc-config.zsh"
 
@@ -19,6 +19,15 @@ printf   "║      cc-config 설치                  ║\n"
 printf   "╚══════════════════════════════════════╝\n\n"
 
 command -v git >/dev/null 2>&1 || die "git이 설치되어 있지 않습니다."
+
+# ── 0. 구 경로 자동 마이그레이션 ──────────────────────────────
+OLD_DEFAULT_DIR="$HOME/.config/claude"
+if [[ "$INSTALL_DIR" != "$OLD_DEFAULT_DIR" && -d "${OLD_DEFAULT_DIR}/.git" && ! -e "$INSTALL_DIR" ]]; then
+  step "구 경로 마이그레이션: ${OLD_DEFAULT_DIR} → ${INSTALL_DIR}"
+  mv "$OLD_DEFAULT_DIR" "$INSTALL_DIR"
+  ln -s "$INSTALL_DIR" "$OLD_DEFAULT_DIR"
+  ok "마이그레이션 완료 (심볼릭 링크 복구: ${OLD_DEFAULT_DIR} → ${INSTALL_DIR})"
+fi
 
 # ── 1. 클론 또는 업데이트 ─────────────────────────────────────
 step "저장소 설치: ${INSTALL_DIR}"

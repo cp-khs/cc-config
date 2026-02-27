@@ -7,7 +7,7 @@ Claude Code를 여러 환경(Plan, GLM, Bedrock, OpenRouter)에서 편리하게 
 ### 원클릭 설치
 
 ```bash
-curl -fsSL https://bitbucket.org/coinplugin/cc-config/raw/master/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/cp-khs/cc-config/master/install.sh | bash
 ```
 
 설치 후 이어서 실행:
@@ -19,7 +19,7 @@ cc-config init openrouter  # OpenRouter API Key 설정 (선택)
 
 다른 경로에 설치하려면 `CC_CONFIG_DIR` 환경 변수를 지정합니다:
 ```bash
-CC_CONFIG_DIR=~/my-cc-config bash <(curl -fsSL https://bitbucket.org/coinplugin/cc-config/raw/master/install.sh)
+CC_CONFIG_DIR=~/my-cc-config bash <(curl -fsSL https://raw.githubusercontent.com/cp-khs/cc-config/master/install.sh)
 ```
 
 ---
@@ -32,10 +32,10 @@ CC_CONFIG_DIR=~/my-cc-config bash <(curl -fsSL https://bitbucket.org/coinplugin/
 
 ```bash
 # 권장 경로
-git clone https://bitbucket.org/coinplugin/cc-config.git ~/.config/cc-config
+git clone https://github.com/cp-khs/cc-config.git ~/.config/cc-config
 
 # 또는 다른 경로
-git clone https://bitbucket.org/coinplugin/cc-config.git ~/my-cc-config
+git clone https://github.com/cp-khs/cc-config.git ~/my-cc-config
 ```
 
 ### 2. zshrc에 source 추가

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_URL="https://bitbucket.org/coinplugin/cc-config.git"
+REPO_URL="https://github.com/cp-khs/cc-config.git"
 INSTALL_DIR="${CC_CONFIG_DIR:-$HOME/.config/cc-config}"
 ZSHRC="$HOME/.zshrc"
 SOURCE_LINE="source ${INSTALL_DIR}/cc-config.sh"

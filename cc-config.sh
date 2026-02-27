@@ -2,8 +2,12 @@
 # 설치: ~/.zshrc 에 아래 한 줄 추가
 #   source ~/.config/cc-config/cc-config.zsh
 
-# 이 스크립트가 위치한 디렉토리 자동 감지
-_CC_DIR="${${(%):-%x}:A:h}"
+# 이 스크립트가 위치한 디렉토리 자동 감지 (zsh/bash 공통)
+if [[ -n "${ZSH_VERSION:-}" ]]; then
+  _CC_DIR="${${(%):-%x}:A:h}"
+elif [[ -n "${BASH_VERSION:-}" ]]; then
+  _CC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+fi
 
 # ── 메인 명령어 ───────────────────────────────────────────────
 
@@ -74,10 +78,14 @@ _cc_apply_with_secret() {
 _cc_print_vars() {
   local env_file="$1"
   local line var_name var_val
-  for line in "${(f)$(grep -E '^export ' "$env_file")}"; do
+  while IFS= read -r line; do
     var_name="${line#export }"
     var_name="${var_name%%=*}"
-    var_val="${(P)var_name}"
+    if [[ -n "${ZSH_VERSION:-}" ]]; then
+      var_val="${(P)var_name}"
+    else
+      var_val="${!var_name}"
+    fi
     if [[ -z "$var_val" ]]; then
       echo "  export ${var_name}=(empty)"
     elif [[ ${#var_val} -gt 20 ]]; then
@@ -85,13 +93,14 @@ _cc_print_vars() {
     else
       echo "  export ${var_name}=${var_val}"
     fi
-  done
+  done < <(grep -E '^export ' "$env_file")
   echo ""
-  for line in "${(f)$(grep -E '^unset ' "$env_file")}"; do
-    for var_name in ${(z)line#unset }; do
+  while IFS= read -r line; do
+    local unset_vars="${line#unset }"
+    for var_name in $unset_vars; do
       echo "  unset ${var_name}"
     done
-  done
+  done < <(grep -E '^unset ' "$env_file")
   echo ""
 }
 

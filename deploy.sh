@@ -19,15 +19,14 @@ printf "  src:  %s\n" "$SRC_DIR"
 printf "  dest: %s\n\n" "$INSTALL_DIR"
 
 [[ -d "$INSTALL_DIR" ]] || die "설치 디렉토리가 없습니다: ${INSTALL_DIR}"
-[[ -f "${INSTALL_DIR}/cc-config.zsh" ]] || die "${INSTALL_DIR}는 cc-config 설치 디렉토리가 아닙니다."
+[[ -f "${INSTALL_DIR}/cc-config.sh" ]] || die "${INSTALL_DIR}는 cc-config 설치 디렉토리가 아닙니다."
 [[ -d "${INSTALL_DIR}/.git" ]] && warn "설치 디렉토리에 .git이 존재합니다. git pull 사용을 권장합니다."
 
 step "핵심 파일 복사 (secrets/profile 보존)"
-cp "$SRC_DIR/cc-config.zsh" "$INSTALL_DIR/cc-config.zsh"
+cp "$SRC_DIR/cc-config.sh" "$INSTALL_DIR/cc-config.sh"
 cp "$SRC_DIR/install.sh"    "$INSTALL_DIR/install.sh"
 cp "$SRC_DIR/README.md"     "$INSTALL_DIR/README.md"
-[[ -f "$SRC_DIR/SETUP_COMPLETE.md" ]] && cp "$SRC_DIR/SETUP_COMPLETE.md" "$INSTALL_DIR/SETUP_COMPLETE.md"
-ok "cc-config.zsh, install.sh, README.md 복사 완료"
+ok "cc-config.sh, install.sh, README.md 복사 완료"
 
 step "profiles/*.env 동기화"
 for f in "$SRC_DIR/profiles/"*.env; do

@@ -4,7 +4,7 @@ set -euo pipefail
 REPO_URL="https://bitbucket.org/coinplugin/cc-config.git"
 INSTALL_DIR="${CC_CONFIG_DIR:-$HOME/.config/cc-config}"
 ZSHRC="$HOME/.zshrc"
-SOURCE_LINE="source ${INSTALL_DIR}/cc-config.zsh"
+SOURCE_LINE="source ${INSTALL_DIR}/cc-config.sh"
 
 # ── 출력 헬퍼 ─────────────────────────────────────────────────
 GREEN='\033[0;32m'; YELLOW='\033[1;33m'; RED='\033[0;31m'; NC='\033[0m'
@@ -37,12 +37,12 @@ if [[ -d "${INSTALL_DIR}/.git" ]]; then
   warn "이미 설치되어 있습니다. 최신 버전으로 업데이트합니다."
   git -C "$INSTALL_DIR" pull
   ok "업데이트 완료"
-elif [[ -f "${INSTALL_DIR}/cc-config.zsh" ]]; then
-  # Case B: 배포 모드 (.git 없음, cc-config.zsh 있음) — 임시 clone 후 핵심 파일만 복사
+elif [[ -f "${INSTALL_DIR}/cc-config.sh" ]]; then
+  # Case B: 배포 모드 (.git 없음, cc-config.sh 있음) — 임시 clone 후 핵심 파일만 복사
   warn "배포 모드: 핵심 파일만 업데이트합니다 (secrets/profile 보존)."
   TMP_DIR=$(mktemp -d)
   git clone --depth=1 "$REPO_URL" "$TMP_DIR" >/dev/null 2>&1
-  cp "$TMP_DIR/cc-config.zsh" "$INSTALL_DIR/cc-config.zsh"
+  cp "$TMP_DIR/cc-config.sh" "$INSTALL_DIR/cc-config.sh"
   cp "$TMP_DIR/install.sh"    "$INSTALL_DIR/install.sh"
   cp "$TMP_DIR/README.md"     "$INSTALL_DIR/README.md"
   for f in "$TMP_DIR/profiles/"*.env; do
@@ -64,7 +64,7 @@ fi
 # ── 2. zshrc에 source 추가 ────────────────────────────────────
 step "~/.zshrc 설정"
 
-if [[ -f "$ZSHRC" ]] && grep -qF "cc-config.zsh" "$ZSHRC"; then
+if [[ -f "$ZSHRC" ]] && grep -qF "cc-config.sh" "$ZSHRC"; then
   ok "~/.zshrc: 이미 설정되어 있습니다"
 else
   {

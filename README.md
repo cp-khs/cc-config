@@ -1,6 +1,6 @@
 # cc-config — Claude Code 환경 관리
 
-Claude Code를 여러 환경(Plan, GLM, Bedrock, OpenRouter)에서 편리하게 전환하기 위한 zsh 플러그인입니다.
+Claude Code를 여러 환경(Plan, GLM, Bedrock, OpenRouter)에서 편리하게 전환하기 위한 zsh/bash 플러그인입니다.
 
 ## 설치
 
@@ -40,17 +40,17 @@ git clone https://bitbucket.org/coinplugin/cc-config.git ~/my-cc-config
 
 ### 2. zshrc에 source 추가
 
-클론한 디렉토리의 `cc-config.zsh`를 source합니다:
+클론한 디렉토리의 `cc-config.sh`를 source합니다:
 
 ```bash
 # 권장 경로에 클론한 경우
-echo 'source ~/.config/cc-config/cc-config.zsh' >> ~/.zshrc
+echo 'source ~/.config/cc-config/cc-config.sh' >> ~/.zshrc
 
 # 다른 경로에 클론한 경우
-echo 'source ~/my-cc-config/cc-config.zsh' >> ~/.zshrc
+echo 'source ~/my-cc-config/cc-config.sh' >> ~/.zshrc
 ```
 
-> `cc-config.zsh`는 자신이 위치한 디렉토리를 기준으로 `profiles/`와 `secrets/`를 자동으로 찾습니다.
+> `cc-config.sh`는 자신이 위치한 디렉토리를 기준으로 `profiles/`와 `secrets/`를 자동으로 찾습니다.
 > 클론 경로가 달라도 source 경로만 맞으면 정상 동작합니다.
 
 ### 3. 쉘 재시작
@@ -130,7 +130,7 @@ cc-config show        # 현재 기본 프로파일 내용
 
 ```
 <클론 경로>/
-├── cc-config.zsh        # zsh 플러그인 (source 대상)
+├── cc-config.sh        # zsh/bash 플러그인 (source 대상)
 ├── profiles/
 │   ├── plan.env         # API 키 없음
 │   ├── glm.env          # API 키 없음 (secrets에서 로드)
@@ -165,7 +165,7 @@ cc-config <profile>  (현재 세션 임시 적용 — 최우선)
 grep cc-config ~/.zshrc
 
 # 없으면 추가
-echo 'source <클론경로>/cc-config.zsh' >> ~/.zshrc
+echo 'source <클론경로>/cc-config.sh' >> ~/.zshrc
 exec zsh
 ```
 
